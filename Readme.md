@@ -124,7 +124,7 @@ Each option triggers a specific backend function.
 
 ---
 
-### 🧩 Core File – `ussdRequest.ts`
+### 🧩 Core File – `ussdController.ts`
 
 ```ts
 export async function ussdRequest(req: Request, res: Response) {
@@ -181,7 +181,6 @@ Before running the project, make sure you have:
 * ✅ **Node.js** (>= 18)
 * ✅ **XAMPP** (MySQL)
 * ✅ **Git**
-* ✅ A Cardano wallet (Nami, Eternl, etc.)
 
 ---
 
@@ -198,12 +197,8 @@ cp env.example .env
 Then fill in:
 
 ```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=ussd_db
+PROJECT_ID=blockfrost project id
 AFRICASTALKING_API_KEY=your_api_key
-AFRICASTALKING_USERNAME=your_username
 ```
 
 ---
@@ -237,13 +232,6 @@ https://example.com/ussd
 ```bash
 npm install
 npm run dev
-```
-
-or
-
-```bash
-pnpm install
-pnpm dev
 ```
 
 ---

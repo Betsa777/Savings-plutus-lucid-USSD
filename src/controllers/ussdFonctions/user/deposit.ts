@@ -67,10 +67,15 @@ export async function depositCrypto(
           try {
             // Process the deposit
             const txHash = await deposit(result.data.seed, adaAmount);
-
+            const first20Charac = txHash.substring(0, 20); // 20 caractères
+            const second20Charac = txHash.substring(20, 40); // 20 caractères
+            const third20Charac = txHash.substring(40, 60); // 20 caractères
+            const last4Charac = txHash.substring(60); // 4 caractères
             await sendSMS(
               phoneNumber,
-              `Your deposit of ${adaAmount} ADA has been processed successfully.\nTransaction ID: ${txHash}\nDate and time: ${getDateAndHour()}`,
+              `Your deposit of ${adaAmount} ADA has been processed successfully. Transaction ID: 
+              ${first20Charac} ${second20Charac} ${third20Charac} ${last4Charac}. 
+              Date and time: ${getDateAndHour()}`,
             );
           } catch (depositError) {
             console.error("Deposit processing error:", depositError);

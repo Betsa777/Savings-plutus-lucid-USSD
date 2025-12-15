@@ -24,12 +24,20 @@ export async function withdrawCrypto(
                     phoneNumber,
                     `The script execution failed. \nDate and time: ${getDateAndHour()}`,
                 );
-            } else
-
+            } else {
+                const first20Charac = txHash.substring(0, 20); // 20 characters
+                const second20Charac = txHash.substring(20, 40); // 20 characters
+                const third20Charac = txHash.substring(40, 60); // 20 characters
+                const last4Charac = txHash.substring(60); // 4 characters
                 await sendSMS(
                     phoneNumber,
-                    `Your withdraw has been processed successfully.\nTransaction ID: ${txHash}\nDate and time: ${getDateAndHour()}`,
+                    `Your withdraw has been processed successfully. Transaction ID: 
+                    ${first20Charac} ${second20Charac} ${third20Charac} ${last4Charac}. 
+                    Date and time: ${getDateAndHour()}`,
                 );
+            }
+
+
 
         } catch (err) {
             console.error("Error fetching user info:", err);
